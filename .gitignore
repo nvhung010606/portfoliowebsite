@@ -1,0 +1,21 @@
+# OS and editor leftovers
+.DS_Store
+.Rhistory
+__pycache__/
+
+# Original, unoptimized source media (kept locally; the site uses assets/)
+_source/
+
+# Local Claude Code state
+.claude/
+
+# Never publish secrets or private documents
+.env*
+*.pem
+*.key
+*.p12
+credentials*.json
+*.pdf
+*.docx
+*.xlsx
+*.pptx

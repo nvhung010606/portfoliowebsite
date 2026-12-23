@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Page sections, top to bottom
+   ========================================================================== */
+
+/* ---- Nav ---- */
+.nav { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid transparent; transition: border-color var(--in); }
+.nav.is-stuck { border-bottom-color: var(--border); }
+.nav__row { display: flex; align-items: center; gap: 4px; height: 64px; }
+.nav__me { display: flex; align-items: center; gap: 10px; margin-right: auto; font-weight: 600; letter-spacing: -0.125px; }
+.nav__me img { width: 48px; height: 48px; }
+.nav .button { margin-left: 8px; }
+
+/* ---- Hero ---- */
+.hero { padding-top: clamp(28px, 5svh, 56px); text-align: center; }
+.hero h1 {
+  max-width: 960px; margin-inline: auto;
+  font-weight: 700; font-size: 2.625rem; line-height: 1.12; letter-spacing: -1.5px;
+}
+.hero .buttons { justify-content: center; margin-top: 1.25rem; }
+/* sized so the whole scene fits on a laptop's first screen */
+/* sized so the headline, the drawing and the logos all fit on the first screen */
+.hero__art { width: min(100%, clamp(420px, (100svh - 424px) * 1.935, 900px)); margin: clamp(16px, 3svh, 32px) auto 0; }
+@media (min-width: 600px) { .hero h1 { font-size: 2.75rem; line-height: 1.06; letter-spacing: -1.4px; } }
+@media (min-width: 840px) { .hero h1 { font-size: 3.25rem; line-height: 1.04; letter-spacing: -1.8px; } }
+
+/* ---- Logos: an endless row ---- */
+.logos { padding-block: 12px 32px; text-align: center; }
+.logos__title { font-size: 0.9375rem; font-weight: 500; color: var(--secondary); }
+.logos__window { position: relative; margin-top: 20px; overflow: hidden; }
+.logos__window::before, .logos__window::after { content: ""; position: absolute; z-index: 1; inset-block: 0; left: 0; width: clamp(32px, 10%, 120px); background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0)); }
+.logos__window::after { left: auto; right: 0; transform: scaleX(-1); }
+/* four identical sets; sliding by one set (a quarter) loops without a seam */
+.logos__track { display: flex; align-items: center; width: max-content; }
+.logos__track img { flex: none; margin-inline: clamp(28px, 3.4vw, 48px); }
+@media (prefers-reduced-motion: no-preference) {
+  .logos__track { animation: logos 14s linear infinite; }
+}
+@keyframes logos { to { transform: translateX(-25%); } }
+
+/* ---- Work: a tinted panel per pitch, with its deck inside ---- */
+.pitch { margin-top: var(--gutter); padding: 24px 0 16px; overflow: hidden; border-radius: var(--r-card); }
+.title + .pitch { margin-top: clamp(28px, 4vw, 48px); }
+.pitch--red { background: var(--tint-red); }
+.pitch--blue { background: var(--tint-blue); }
+.pitch--teal { background: var(--tint-teal); }
+.pitch__head { display: grid; gap: 8px var(--gutter); padding-inline: 24px; }
+.pitch__kicker { font-size: 0.9375rem; font-weight: 500; color: var(--secondary); }
+.pitch__title { margin-top: 4px; font-size: 1.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.5px; }
+.pitch__text { margin-top: 8px; max-width: 32rem; }
+.pitch__art { width: min(100%, 440px); margin-inline: auto; }
+/* the truck's landscape runs off both sides, so it fades into the panel */
+.pitch--teal .pitch__art { position: relative; width: min(100%, 560px); }
+.pitch--teal .pitch__art::before, .pitch--teal .pitch__art::after { content: ""; position: absolute; z-index: 1; inset-block: 0; left: -1px; width: 12%; background: linear-gradient(90deg, var(--tint-teal), rgba(242, 250, 250, 0)); }
+.pitch--teal .pitch__art::after { left: auto; right: -1px; transform: scaleX(-1); }
+@media (min-width: 840px) {
+  .pitch { padding: 32px 0 20px; }
+  .pitch__head { grid-template-columns: 1fr 1fr; align-items: center; padding-inline: 40px; }
+  .pitch__title { font-size: 2rem; letter-spacing: -0.75px; }
+  .pitch__text { font-size: 1.125rem; letter-spacing: -0.125px; }
+}
+
+/* ---- Deck: one slide at a time, swipe or use the arrows ---- */
+.deck { margin-top: 24px; container-type: inline-size; }
+.deck__strip, .deck > .deck__slide {
+  /* the widest slide that fits the panel and the screen's height */
+  --w: min(100cqw - 32px, 78svh * var(--ratio, 4 / 3));
+  width: var(--w); margin-inline: auto;
+}
+.deck__strip {
+  display: flex; gap: 24px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--border), 0 12px 32px -12px rgba(0, 0, 0, 0.18);
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.deck__strip::-webkit-scrollbar { display: none; }
+.deck__slide { display: block; flex: none; width: 100%; height: auto; aspect-ratio: var(--ratio); scroll-snap-align: center; scroll-snap-stop: always; background: #fff; cursor: zoom-in; }
+.deck__controls { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+@media (min-width: 840px) { .deck__strip, .deck > .deck__slide { --w: min(100cqw - 80px, 78svh * var(--ratio, 4 / 3)); } }
+
+/* ---- Experience ---- */
+.split { display: grid; gap: 32px var(--gutter); }
+.split__art { display: none; }
+@media (min-width: 960px) {
+  .split { grid-template-columns: 5fr 7fr; column-gap: 64px; }
+  .split__art { display: block; width: min(100%, 420px); margin-top: 40px; }
+}
+.role { display: grid; grid-template-columns: 84px 1fr; column-gap: 20px; align-content: center; padding-block: 18px; border-top: 1px solid var(--border); }
+.role:last-child { border-bottom: 1px solid var(--border); }
+.role__logo { grid-row: 1 / span 3; display: grid; place-items: center; }
+.role__logo img { max-width: 100%; height: auto; }
+.role__company, .role__what, .role__when { grid-column: 2; }
+.role__company { font-weight: 600; font-size: 1.125rem; letter-spacing: -0.125px; color: var(--strong); }
+.role__when { margin-top: 2px; font-size: 0.875rem; color: var(--secondary); }
+/* company on the left, dates in one column on the right */
+@media (min-width: 600px) {
+  .role { grid-template-columns: 106px 1fr auto; column-gap: 24px; }
+  .role__logo { grid-row: 1 / span 2; }
+  .role__what { grid-area: 2 / 2 / auto / -1; }
+  .role__when { grid-area: 1 / 3; margin: 0; align-self: center; }
+}
+
+/* ---- Education ---- */
+.school { display: flex; align-items: center; gap: 28px; margin-top: 24px; padding: 24px; background: var(--panel); border-radius: var(--r-card); }
+.school img { flex: none; width: clamp(76px, 12vw, 108px); height: auto; }
+.school p { margin-top: 4px; color: var(--secondary); }
+.school h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.25px; }
+
+/* ---- Beyond the desk ---- */
+.life { overflow-x: clip; /* the chalk cloud may spill past the drawing, not the page */ display: grid; gap: 40px var(--gutter); align-items: center; }
+.life__art { width: min(100%, 460px); margin-inline: auto; }
+.life p + p { margin-top: 12px; }
+.life .deck-line { color: var(--text); }
+@media (min-width: 840px) { .life { grid-template-columns: 1fr 1fr; column-gap: 64px; } }
+
+/* ---- Contact ---- */
+.contact { text-align: center; overflow-x: clip; }
+.contact__art { width: min(560px, 100%); margin: 0 auto 24px; }
+.contact .deck-line { margin-inline: auto; max-width: 30rem; }
+.contact .buttons { justify-content: center; margin-top: 1.75rem; }
+.icon-link { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; color: var(--strong); transition: background-color var(--in); }
+.icon-link:hover { background: var(--panel); }
+.icon-link img { max-width: none; }
+
+.footer { border-top: 1px solid var(--border); }
+.footer__row { padding-block: 32px; font-size: 0.875rem; color: var(--secondary); }
+
+/* ---- "Copy" / "Copied!" pill beside the email buttons ---- */
+.copy-pill {
+  --x: 0px; --y: 0px;
+  position: fixed; top: 0; left: 0; z-index: 50;
+  padding: 6px 12px; border-radius: 6px;
+  background: #191919; color: #fff; font-size: 0.8125rem; font-weight: 500;
+  white-space: nowrap; pointer-events: none;
+  opacity: 0; translate: var(--x) var(--y); transform: translate(-50%, -50%);
+  transition: opacity .12s ease;
+}
+.copy-pill.is-visible { opacity: 1; }
+
+/* ---- Hero on narrower screens ---- */
+@media (max-width: 999.98px) { .hero__line { display: block; text-wrap: balance; } }

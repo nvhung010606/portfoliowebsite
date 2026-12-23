@@ -1,0 +1,26 @@
+/* ==========================================================================
+   Deck viewer — full-screen, on-page slide viewer (deck-viewer.js)
+   ========================================================================== */
+.viewer { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--panel); color: var(--text); }
+.viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.viewer::backdrop { background: var(--panel); }
+html:has(.viewer[open]) { overflow: hidden; }
+
+.viewer__bar { display: flex; align-items: center; gap: 8px; justify-content: center; padding: 6px; }
+.viewer__btn { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 0; border-radius: var(--r-button); background: none; transition: background-color var(--in); }
+.viewer__btn:hover { background: rgba(0, 0, 0, 0.06); }
+.viewer__btn[aria-disabled="true"] { opacity: 0.25; cursor: default; }
+.viewer__btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+.viewer__stage { display: grid; overflow: auto; overscroll-behavior: contain; container-type: size; touch-action: pan-y pinch-zoom; }
+/* The largest slide that fits the stage, at the deck's own shape */
+.viewer__slide {
+  --w: min(100cqw - 24px, (100cqh - 4px) * var(--ratio));
+  width: var(--w); max-width: none; aspect-ratio: var(--ratio); height: auto;
+  margin: auto; display: block;
+  background: #fff; border-radius: 6px; box-shadow: 0 0 0 1px var(--border), var(--shadow);
+  cursor: zoom-in;
+}
+.viewer.is-zoomed .viewer__stage { touch-action: auto; }
+.viewer.is-zoomed .viewer__slide { width: max(var(--w) * 2, 1100px); cursor: zoom-out; }
+
