@@ -3,6 +3,7 @@ import { initDeckViewer } from "./modules/deck-viewer.js";
 import { initDeckStrips } from "./modules/deck-strip.js";
 import { initCopyEmail } from "./modules/copy-email.js";
 import { initMotion } from "./modules/motion.js";
+import { initRoles } from "./modules/roles.js";
 
 const nav = document.querySelector("[data-nav]");
 const sentinel = document.createElement("i"); // leaves the screen as soon as the page scrolls
@@ -13,6 +14,7 @@ new IntersectionObserver(([entry]) => nav.classList.toggle("is-stuck", !entry.is
 initDeckStrips();
 initDeckViewer(); // after the strips: a link to a slide opens it straight away
 initMotion();
+initRoles();
 initCopyEmail();
 
 document.getElementById("year").textContent = new Date().getFullYear();

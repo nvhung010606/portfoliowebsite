@@ -294,10 +294,44 @@ document.querySelectorAll(".scene").forEach((scene) => observer.observe(scene));
 return { initMotion };
 })();
 M[4] = (() => {
+function initRoles() {
+const list = document.querySelector("[data-roles]");
+const stage = document.querySelector("[data-stage]");
+if (!list || !stage) return;
+const roles = Array.from(list.children);
+const scenes = Array.from(stage.children);
+const name = document.querySelector("[data-stage-name]");
+let current = 0;
+let held = false;
+const show = (n) => {
+current = n;
+roles.forEach((role, i) => role.classList.toggle("is-on", i === n));
+scenes.forEach((scene, i) => scene.classList.toggle("is-on", i === n));
+name.textContent = roles[n].querySelector(".role__company").textContent;
+};
+roles.forEach((role, n) => {
+role.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { held = true; show(n); } });
+role.addEventListener("click", () => {
+show(n);
+const { top, bottom } = stage.getBoundingClientRect();
+if (top < 64 || bottom > innerHeight) stage.scrollIntoView({ block: "center", behavior: "smooth" });
+});
+});
+list.addEventListener("pointerleave", () => { held = false; });
+stage.addEventListener("animationiteration", (e) => {
+if (!held && scenes[current].contains(e.target)) show((current + 1) % roles.length);
+});
+new IntersectionObserver(([entry]) => list.classList.toggle("is-playing", entry.isIntersecting), { threshold: 0.3 }).observe(stage);
+show(0);
+}
+return { initRoles };
+})();
+M[5] = (() => {
 const { initDeckViewer } = M[0];
 const { initDeckStrips } = M[1];
 const { initCopyEmail } = M[2];
 const { initMotion } = M[3];
+const { initRoles } = M[4];
 const nav = document.querySelector("[data-nav]");
 const sentinel = document.createElement("i"); // leaves the screen as soon as the page scrolls
 sentinel.style.cssText = "position:absolute;top:0;height:1px;width:1px";
@@ -306,6 +340,7 @@ new IntersectionObserver(([entry]) => nav.classList.toggle("is-stuck", !entry.is
 initDeckStrips();
 initDeckViewer(); // after the strips: a link to a slide opens it straight away
 initMotion();
+initRoles();
 initCopyEmail();
 document.getElementById("year").textContent = new Date().getFullYear();
 return {  };

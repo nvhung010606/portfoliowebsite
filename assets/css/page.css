@@ -77,17 +77,25 @@
 
 /* ---- Experience ---- */
 .split { display: grid; gap: 32px var(--gutter); }
-.split__art { display: none; }
+.split__art { width: min(100%, 440px); margin-inline: auto; }
+.work__name { margin-top: 4px; text-align: center; font-size: 0.9375rem; font-weight: 500; color: var(--secondary); }
 @media (min-width: 960px) {
   .split { grid-template-columns: 5fr 7fr; column-gap: 64px; }
-  .split__art { display: block; width: min(100%, 420px); margin-top: 40px; }
+  .split > div { position: sticky; top: 96px; align-self: start; } /* the drawing stays beside the list */
+  .split__art { width: 100%; margin-top: 24px; }
+  .work__name { display: none; } /* the list itself shows who is on */
 }
-.role { display: grid; grid-template-columns: 84px 1fr; column-gap: 20px; align-content: center; padding-block: 18px; border-top: 1px solid var(--border); }
-.role:last-child { border-bottom: 1px solid var(--border); }
+.role { display: grid; grid-template-columns: 84px 1fr; column-gap: 20px; align-content: center; padding-block: 18px; transform-origin: 0 50%; }
+/* while the drawing plays, its role stands out and the others step back */
+.roles.is-playing .role { transform: scale(0.88); opacity: 0.35; }
+.roles.is-playing .role.is-on { transform: none; opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .role { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.45s ease-out; }
+}
 .role__logo { grid-row: 1 / span 3; display: grid; place-items: center; }
 .role__logo img { max-width: 100%; height: auto; }
 .role__company, .role__what, .role__when { grid-column: 2; }
-.role__company { font-weight: 600; font-size: 1.125rem; letter-spacing: -0.125px; color: var(--strong); }
+.role__company { font-weight: 600; font-size: 1.25rem; letter-spacing: -0.125px; color: var(--strong); }
 .role__when { margin-top: 2px; font-size: 0.875rem; color: var(--secondary); }
 /* company on the left, dates in one column on the right */
 @media (min-width: 600px) {
